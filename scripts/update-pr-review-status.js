@@ -3,12 +3,7 @@ import { fileURLToPath } from 'node:url'
 
 const STATUS_FIELD_NAME = 'Status'
 const PR_AUTHOR_FIELD_NAME = 'PR Author'
-const REVIEW_STATUS_OPTIONS = [
-  'Draft',
-  'Awaiting review',
-  'Changes requested',
-  'Approved'
-]
+const REVIEW_STATUS_OPTIONS = ['Draft', 'Awaiting review', 'Changes requested', 'Approved']
 
 /**
  * @param {object} pullRequest
@@ -17,12 +12,7 @@ const REVIEW_STATUS_OPTIONS = [
  * @param {{ nodes: ({ requestedReviewer: { login?: string } | null } | null)[] } | null} [pullRequest.reviewRequests]
  * @param {{ nodes: ({ state: string, author: { login: string } | null } | null)[] } | null} [pullRequest.latestOpinionatedReviews]
  */
-export function getReviewStatus({
-  isDraft,
-  reviewDecision,
-  reviewRequests,
-  latestOpinionatedReviews
-}) {
+export function getReviewStatus({ isDraft, reviewDecision, reviewRequests, latestOpinionatedReviews }) {
   if (isDraft) {
     return 'Draft'
   }
@@ -65,9 +55,7 @@ async function graphql(token, query, variables) {
   const result = await response.json()
   if (!response.ok || result.errors?.length) {
     const errors = result.errors?.map(({ message }) => message).join('; ')
-    throw new Error(
-      `GitHub GraphQL request failed (${response.status})${errors ? `: ${errors}` : ''}`
-    )
+    throw new Error(`GitHub GraphQL request failed (${response.status})${errors ? `: ${errors}` : ''}`)
   }
 
   return result.data
@@ -121,9 +109,7 @@ async function findProjectItem(token, owner, repo, number, projectId) {
 
   return {
     pullRequest,
-    item: pullRequest.projectItems.nodes.find(
-      ({ project }) => project?.id === projectId
-    )
+    item: pullRequest.projectItems.nodes.find(({ project }) => project?.id === projectId)
   }
 }
 
@@ -156,40 +142,25 @@ async function getProject(token, owner, projectNumber) {
   const data = await graphql(token, query, { owner, number: projectNumber })
   const project = data.organization?.projectV2
   if (!project) {
-    throw new Error(
-      `Could not find organization Project number ${projectNumber}`
-    )
+    throw new Error(`Could not find organization Project number ${projectNumber}`)
   }
 
-  const field = project.fields.nodes.find(
-    ({ name }) => name === STATUS_FIELD_NAME
-  )
+  const field = project.fields.nodes.find(({ name }) => name === STATUS_FIELD_NAME)
   if (!field) {
-    throw new Error(
-      `Project is missing the single-select field "${STATUS_FIELD_NAME}"`
-    )
+    throw new Error(`Project is missing the single-select field "${STATUS_FIELD_NAME}"`)
   }
 
   const options = new Map(field.options.map(({ id, name }) => [name, id]))
-  const missingOptions = REVIEW_STATUS_OPTIONS.filter(
-    (name) => !options.has(name)
-  )
+  const missingOptions = REVIEW_STATUS_OPTIONS.filter((name) => !options.has(name))
   if (missingOptions.length) {
-    throw new Error(
-      `"${STATUS_FIELD_NAME}" is missing options: ${missingOptions.join(', ')}`
-    )
+    throw new Error(`"${STATUS_FIELD_NAME}" is missing options: ${missingOptions.join(', ')}`)
   }
 
   const authorField = project.fields.nodes.find(
     ({ name, dataType }) => name === PR_AUTHOR_FIELD_NAME && dataType === 'TEXT'
   )
 
-  return {
-    id: project.id,
-    fieldId: field.id,
-    authorFieldId: authorField?.id,
-    options
-  }
+  return { id: project.id, fieldId: field.id, authorFieldId: authorField?.id, options }
 }
 
 async function addProjectItem(token, projectId, pullRequestId) {
@@ -201,10 +172,7 @@ async function addProjectItem(token, projectId, pullRequestId) {
     }
   }`
 
-  const data = await graphql(token, mutation, {
-    projectId,
-    contentId: pullRequestId
-  })
+  const data = await graphql(token, mutation, { projectId, contentId: pullRequestId })
   return data.addProjectV2ItemById.item.id
 }
 
@@ -251,9 +219,7 @@ async function listOpenPullRequestNumbers(token, owner, repo) {
       throw new Error(`Could not list open pull requests for ${owner}/${repo}`)
     }
     numbers.push(...pullRequests.nodes.map(({ number }) => number))
-    cursor = pullRequests.pageInfo.hasNextPage
-      ? pullRequests.pageInfo.endCursor
-      : null
+    cursor = pullRequests.pageInfo.hasNextPage ? pullRequests.pageInfo.endCursor : null
   } while (cursor)
 
   return numbers
@@ -270,9 +236,7 @@ export async function run() {
     throw new Error('Missing GRANTS_PROJECTS_TOKEN secret')
   }
   if (!Number.isInteger(projectNumber) || projectNumber < 1) {
-    throw new Error(
-      'GRANTS_ENABLEMENT_PROJECT_NUMBER must be a positive project number'
-    )
+    throw new Error('GRANTS_ENABLEMENT_PROJECT_NUMBER must be a positive project number')
   }
   if (!repository || (!isBackfill && !eventPath)) {
     throw new Error('Missing GitHub event or repository context')
@@ -298,23 +262,14 @@ async function readPullRequestNumber(eventPath) {
 }
 
 async function updatePullRequest(token, owner, repo, number, project) {
-  const { pullRequest: currentPullRequest, item } = await findProjectItem(
-    token,
-    owner,
-    repo,
-    number,
-    project.id
-  )
+  const { pullRequest: currentPullRequest, item } = await findProjectItem(token, owner, repo, number, project.id)
 
   if (currentPullRequest.state !== 'OPEN') {
-    process.stdout.write(
-      `Skipping pull request ${owner}/${repo}#${number} in state ${currentPullRequest.state}\n`
-    )
+    process.stdout.write(`Skipping pull request ${owner}/${repo}#${number} in state ${currentPullRequest.state}\n`)
     return
   }
 
-  const itemId =
-    item?.id ?? (await addProjectItem(token, project.id, currentPullRequest.id))
+  const itemId = item?.id ?? (await addProjectItem(token, project.id, currentPullRequest.id))
 
   const status = getReviewStatus(currentPullRequest)
   await updateProjectField(token, project.id, itemId, project.fieldId, {
@@ -325,9 +280,7 @@ async function updatePullRequest(token, owner, repo, number, project) {
 
   const authorLogin = currentPullRequest.author?.login
   if (project.authorFieldId && authorLogin) {
-    await updateProjectField(token, project.id, itemId, project.authorFieldId, {
-      text: authorLogin
-    })
+    await updateProjectField(token, project.id, itemId, project.authorFieldId, { text: authorLogin })
   }
 }
 
