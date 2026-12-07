@@ -36,13 +36,13 @@
   "dependencies": {
     "@apollo/server": "5.5.1",
     "@as-integrations/hapi": "2.0.2",
-    "@defra/cdp-auditing": "0.6.3",
+    "@defra/cdp-auditing": "0.7.0",
     "@defra/cdp-metrics": "0.6.1",
     "@defra/hapi-secure-context": "0.4.2",
     "@defra/hapi-tracing": "1.30.2",
     "@elastic/ecs-pino-format": "1.5.0",
     "@hapi/boom": "10.0.1",
-    "@hapi/hapi": "21.4.13",
+    "@hapi/hapi": "21.4.14",
     "convict": "6.2.5",
     "convict-format-with-validator": "6.2.0",
     "graphql": "16.15.0",
@@ -58,7 +58,7 @@
     "husky": "9.1.7",
     "neostandard": "0.14.1",
     "npm-run-all": "4.1.5",
-    "prettier": "3.9.10",
+    "prettier": "3.10.1",
     "vitest": "5.0.5"
   },
   "overrides": {
