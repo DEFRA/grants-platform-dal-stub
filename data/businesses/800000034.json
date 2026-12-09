@@ -1,0 +1,38 @@
+{
+  "sbi": "800000034",
+  "organisationId": "7410034",
+  "info": {
+    "name": "Test Wychwood Grange",
+    "reference": "7000000034",
+    "email": {
+      "address": "contact+800000034@example.test"
+    },
+    "phone": {
+      "mobile": "07700900534",
+      "landline": "01632960534"
+    },
+    "address": {
+      "pafOrganisationName": "Test Wychwood Grange Holdings",
+      "line1": "434 Test Lane",
+      "line2": "Test Park",
+      "line3": "Mockford",
+      "line4": "Testshire",
+      "line5": "",
+      "buildingNumberRange": "434",
+      "buildingName": null,
+      "flatName": null,
+      "street": "Test Lane",
+      "city": "Mockford",
+      "county": "Testshire",
+      "postalCode": "ZZ34 1ZZ",
+      "uprn": "900000200034",
+      "dependentLocality": null,
+      "doubleDependentLocality": null
+    }
+  },
+  "land": {
+    "parcels": []
+  },
+  "countyParishHoldings": [],
+  "agreements": []
+}

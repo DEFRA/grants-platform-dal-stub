@@ -190,6 +190,8 @@ The persona `9000000041` Wilhelmina Test-Ashdown (business `800000032` Test Hawt
 
 The persona `9000000043` Ignatius Test-Kenworthy (business `800000033` Test Meadowsweet Farm) also belongs to the grants-ui acceptance suite, for the shutter page. It holds CS applications `SUBMIT`, no parcels and no agreements.
 
+The persona `9000000044` Cornelius Test-Fitzwarren (business `800000034` Test Wychwood Grange) also belongs to the grants-ui acceptance suite, for calling external APIs from a journey. It holds CS applications `SUBMIT`, no parcels and no agreements.
+
 The personas `9000000037` to `9000000040` are targets for the [identifier mapping](#identifier-mapping), one customer per business, each with CS applications and agreements `SUBMIT`:
 
 | CRN          | Name                      | SBI                                   | Extra permissions                    | Notes                                           |
