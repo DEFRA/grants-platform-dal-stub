@@ -1,0 +1,37 @@
+{
+  "crn": "9000000044",
+  "info": {
+    "name": {
+      "title": "Mr",
+      "first": "Cornelius",
+      "last": "Test-Fitzwarren",
+      "middle": null
+    },
+    "phone": {
+      "mobile": "07700900344",
+      "landline": "01632960344"
+    },
+    "email": {
+      "address": "cornelius.test-fitzwarren+9000000044@example.test"
+    },
+    "address": {
+      "pafOrganisationName": null,
+      "line1": "544 Test Lane",
+      "line2": "Test Park",
+      "line3": "Mockford",
+      "line4": "Testshire",
+      "line5": "",
+      "buildingNumberRange": "544",
+      "buildingName": null,
+      "flatName": null,
+      "street": "Test Lane",
+      "city": "Mockford",
+      "county": "Testshire",
+      "postalCode": "ZZ12 3ZZ",
+      "uprn": "900000200144",
+      "dependentLocality": null,
+      "doubleDependentLocality": null
+    }
+  },
+  "personId": "10000144"
+}
