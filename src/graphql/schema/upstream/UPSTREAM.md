@@ -25,4 +25,4 @@ two lists.
 Also copied verbatim: `src/data/static/permission-groups.json` from
 `app/data-sources/static/permission-groups.json`.
 
-Upstream commit: dcb91ab56e2edb4458ed1e3f9d2497f6d8b40882
+Upstream commit: 38719b64b42f9fd368b81862abd296a6b96e76bb
