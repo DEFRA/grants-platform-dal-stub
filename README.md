@@ -186,7 +186,7 @@ The personas `9000000006` to `9000000036` (businesses `800000004` to `800000027`
 
 The persona `9000000034` (business `800000025`) holds five parcels and five agreements.
 
-The persona `9000000041` Wilhelmina Test-Ashdown (business `800000032` Test Hawthorn Gill Farm) also belongs to the grants-ui acceptance suite, for the land parcel text list. It holds three parcels with CS applications and agreements `SUBMIT` and no agreements, listed out of reference order so the list's sorting is tested: `SD6251 8952` (SSSI), `SD5349 3815` (SSSI, pond action) and `NY1215 1016` (SSSI and HEFER).
+The persona `9000000041` Wilhelmina Test-Ashdown (business `800000032` Test Hawthorn Gill Farm) also belongs to the grants-ui acceptance suite, for the land parcel text list and its pagination. It has CS applications and agreements `SUBMIT` and no agreements. It holds 45 parcels, enough for three pages of 20, listed out of reference order so list sorting is tested. The scenario checks every parcel and area on each page, so adding, removing or changing a parcel breaks it. `NY1215 1016` (SSSI and HEFER) and `SD5349 3815` (SSSI, pond action) carry the requirements it checks, and `SD6251 8952` (SSSI) is the parcel it selects on page 2.
 
 The persona `9000000043` Ignatius Test-Kenworthy (business `800000033` Test Meadowsweet Farm) also belongs to the grants-ui acceptance suite, for the shutter page. It holds CS applications `SUBMIT`, no parcels and no agreements.
 
