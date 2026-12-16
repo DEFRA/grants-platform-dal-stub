@@ -46,6 +46,216 @@
         "sheetId": "NY1215",
         "parcelId": "1016",
         "area": 308.6793
+      },
+      {
+        "sheetId": "SD6351",
+        "parcelId": "0839",
+        "area": 0.2343
+      },
+      {
+        "sheetId": "SD6351",
+        "parcelId": "0615",
+        "area": 2.5984
+      },
+      {
+        "sheetId": "SD6351",
+        "parcelId": "0161",
+        "area": 2.436
+      },
+      {
+        "sheetId": "SD6351",
+        "parcelId": "0050",
+        "area": 0.1118
+      },
+      {
+        "sheetId": "SD6252",
+        "parcelId": "9638",
+        "area": 1.3588
+      },
+      {
+        "sheetId": "SD6252",
+        "parcelId": "8442",
+        "area": 3.6248
+      },
+      {
+        "sheetId": "SD6252",
+        "parcelId": "8023",
+        "area": 0.4578
+      },
+      {
+        "sheetId": "SD6252",
+        "parcelId": "7537",
+        "area": 0.3361
+      },
+      {
+        "sheetId": "SD6252",
+        "parcelId": "6685",
+        "area": 18.1473
+      },
+      {
+        "sheetId": "SD6252",
+        "parcelId": "6030",
+        "area": 10.6865
+      },
+      {
+        "sheetId": "SD6252",
+        "parcelId": "5509",
+        "area": 1.8477
+      },
+      {
+        "sheetId": "SD6252",
+        "parcelId": "5174",
+        "area": 12.2583
+      },
+      {
+        "sheetId": "SD6252",
+        "parcelId": "3622",
+        "area": 0.5482
+      },
+      {
+        "sheetId": "SD6252",
+        "parcelId": "2415",
+        "area": 64.1389
+      },
+      {
+        "sheetId": "SD6251",
+        "parcelId": "9949",
+        "area": 0.0261
+      },
+      {
+        "sheetId": "SD6251",
+        "parcelId": "9751",
+        "area": 0.0359
+      },
+      {
+        "sheetId": "SD6251",
+        "parcelId": "9456",
+        "area": 0.146
+      },
+      {
+        "sheetId": "SD6251",
+        "parcelId": "9232",
+        "area": 1.1608
+      },
+      {
+        "sheetId": "SD6251",
+        "parcelId": "9215",
+        "area": 0.2104
+      },
+      {
+        "sheetId": "SD6251",
+        "parcelId": "8868",
+        "area": 0.1889
+      },
+      {
+        "sheetId": "SD6251",
+        "parcelId": "8789",
+        "area": 5.2698
+      },
+      {
+        "sheetId": "SD6251",
+        "parcelId": "8726",
+        "area": 8.308
+      },
+      {
+        "sheetId": "SD6251",
+        "parcelId": "8047",
+        "area": 1.5728
+      },
+      {
+        "sheetId": "SD6251",
+        "parcelId": "7889",
+        "area": 0.3572
+      },
+      {
+        "sheetId": "SD6251",
+        "parcelId": "7605",
+        "area": 0.7098
+      },
+      {
+        "sheetId": "SD6251",
+        "parcelId": "7174",
+        "area": 8.9349
+      },
+      {
+        "sheetId": "SD6251",
+        "parcelId": "4796",
+        "area": 1.8591
+      },
+      {
+        "sheetId": "SD6251",
+        "parcelId": "4625",
+        "area": 1.014
+      },
+      {
+        "sheetId": "SD6251",
+        "parcelId": "2638",
+        "area": 0.8531
+      },
+      {
+        "sheetId": "SD6250",
+        "parcelId": "0998",
+        "area": 1.7798
+      },
+      {
+        "sheetId": "SD6151",
+        "parcelId": "1717",
+        "area": 233.4926
+      },
+      {
+        "sheetId": "SD6150",
+        "parcelId": "8972",
+        "area": 0.6489
+      },
+      {
+        "sheetId": "SD6150",
+        "parcelId": "8778",
+        "area": 0.2202
+      },
+      {
+        "sheetId": "SD6150",
+        "parcelId": "8088",
+        "area": 0.4432
+      },
+      {
+        "sheetId": "SD6150",
+        "parcelId": "5078",
+        "area": 2.892
+      },
+      {
+        "sheetId": "SD6150",
+        "parcelId": "4796",
+        "area": 0.3067
+      },
+      {
+        "sheetId": "SD6050",
+        "parcelId": "9840",
+        "area": 0.8242
+      },
+      {
+        "sheetId": "SD6050",
+        "parcelId": "9265",
+        "area": 7.8436
+      },
+      {
+        "sheetId": "SD6050",
+        "parcelId": "3851",
+        "area": 2.0376
+      },
+      {
+        "sheetId": "SD6049",
+        "parcelId": "5684",
+        "area": 4.683
+      },
+      {
+        "sheetId": "SD5949",
+        "parcelId": "6060",
+        "area": 681.6199
+      },
+      {
+        "sheetId": "SD5851",
+        "parcelId": "3232",
+        "area": 42.2833
       }
     ]
   },
